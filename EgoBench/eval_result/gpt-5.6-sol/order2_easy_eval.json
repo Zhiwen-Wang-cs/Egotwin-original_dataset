@@ -1,0 +1,580 @@
+{
+  "total_scenarios": 20,
+  "valid_scenarios": 20,
+  "invalid_scenarios": [],
+  "tool_based": {
+    "success_count": 7,
+    "partial_matches": [
+      {
+        "task_id": 1,
+        "matches": 2,
+        "total": 7
+      },
+      {
+        "task_id": 2,
+        "matches": 1,
+        "total": 4
+      },
+      {
+        "task_id": 7,
+        "matches": 1,
+        "total": 4
+      },
+      {
+        "task_id": 8,
+        "matches": 2,
+        "total": 3
+      },
+      {
+        "task_id": 16,
+        "matches": 2,
+        "total": 3
+      },
+      {
+        "task_id": 19,
+        "matches": 1,
+        "total": 4
+      },
+      {
+        "task_id": 21,
+        "matches": 1,
+        "total": 4
+      },
+      {
+        "task_id": 26,
+        "matches": 2,
+        "total": 11
+      }
+    ],
+    "success_rate": 0.35
+  },
+  "result_based": {
+    "success_count": 8,
+    "success_rate": 0.4
+  },
+  "joint_success": {
+    "success_count": 7,
+    "success_rate": 0.35
+  },
+  "detailed_results": [
+    {
+      "task_id": 1,
+      "tool_based": {
+        "success": false,
+        "matches": 2,
+        "total_gt_calls": 7,
+        "total_interaction_calls": 12
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "448df057c6442940d41e239a8afc4299a21fc786427d06398c5be41b37d0a128",
+        "interaction_hash": "8f98d0f94206c648ffcd21b29dc91afc9c9b7e1370b8b689b5f167bcd891c504"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 2,
+      "tool_based": {
+        "success": false,
+        "matches": 1,
+        "total_gt_calls": 4,
+        "total_interaction_calls": 8
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "5c8c3611dfee586c6500c8a50967b654f8e843e4bde33f164948add0ec06708e",
+        "interaction_hash": "d034a04b02adc775f896164c47f9e7cae22dd16e47d9a29bb8d87f9092b54e55"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 3,
+      "tool_based": {
+        "success": true,
+        "matches": 5,
+        "total_gt_calls": 5,
+        "total_interaction_calls": 40
+      },
+      "result_based": {
+        "success": true,
+        "gt_hash": "30b841f58f5e498bbd55f07a4b535e6a5fa4de731786442e3d1e2e92a285c54e",
+        "interaction_hash": "30b841f58f5e498bbd55f07a4b535e6a5fa4de731786442e3d1e2e92a285c54e"
+      },
+      "joint_success": true,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 5,
+      "tool_based": {
+        "success": true,
+        "matches": 3,
+        "total_gt_calls": 3,
+        "total_interaction_calls": 16
+      },
+      "result_based": {
+        "success": true,
+        "gt_hash": "2b1d0944bac5ab2797dac3084fa3c396ba50a00f43c1cf13bef5c105a3f71c6c",
+        "interaction_hash": "2b1d0944bac5ab2797dac3084fa3c396ba50a00f43c1cf13bef5c105a3f71c6c"
+      },
+      "joint_success": true,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 7,
+      "tool_based": {
+        "success": false,
+        "matches": 1,
+        "total_gt_calls": 4,
+        "total_interaction_calls": 15
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "41a92bed42f558afcaa12ab73387a9bb467ad26e9fea0e9824669ddade12cf84",
+        "interaction_hash": "d3a9f6519af772018491e57f5910c92d4a0f228dccc55aeb734effdfdfb2f2ee"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 8,
+      "tool_based": {
+        "success": false,
+        "matches": 2,
+        "total_gt_calls": 3,
+        "total_interaction_calls": 17
+      },
+      "result_based": {
+        "success": true,
+        "gt_hash": "7ef7b323521e0c786b7e5bee25b650574d8c33cb5d987b315e85114054852557",
+        "interaction_hash": "7ef7b323521e0c786b7e5bee25b650574d8c33cb5d987b315e85114054852557"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 11,
+      "tool_based": {
+        "success": true,
+        "matches": 7,
+        "total_gt_calls": 7,
+        "total_interaction_calls": 44
+      },
+      "result_based": {
+        "success": true,
+        "gt_hash": "1015c56aa32850da385a45875daff73db8071f5fab854a901da6e6b0c2c50b44",
+        "interaction_hash": "1015c56aa32850da385a45875daff73db8071f5fab854a901da6e6b0c2c50b44"
+      },
+      "joint_success": true,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 12,
+      "tool_based": {
+        "success": false,
+        "matches": 0,
+        "total_gt_calls": 3,
+        "total_interaction_calls": 21
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "67c05f9c56087291eb57fbf387eb004bd4181382680f165df356502960a1ed01",
+        "interaction_hash": "d53410dc590b4735ee924e9c7a63be248422a2d0cc16e3b7ed59d7c1ae17b8ac"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 13,
+      "tool_based": {
+        "success": false,
+        "matches": 0,
+        "total_gt_calls": 4,
+        "total_interaction_calls": 26
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "09b6b6a0882a3c19a40dc9cca9ee8a54d7a31f69c9cf94f93168f67939f30279",
+        "interaction_hash": "58d62317c966255ce32d88031c0c7a02444029f80bb55711f5d7adaa9c25ad4b"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 15,
+      "tool_based": {
+        "success": true,
+        "matches": 4,
+        "total_gt_calls": 4,
+        "total_interaction_calls": 20
+      },
+      "result_based": {
+        "success": true,
+        "gt_hash": "8ec7913b0411ea1dfa8cf78e4e1b8130563b7d68e754ac8bdfb6d6eb003cfbad",
+        "interaction_hash": "8ec7913b0411ea1dfa8cf78e4e1b8130563b7d68e754ac8bdfb6d6eb003cfbad"
+      },
+      "joint_success": true,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 16,
+      "tool_based": {
+        "success": false,
+        "matches": 2,
+        "total_gt_calls": 3,
+        "total_interaction_calls": 54
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "14084f95485b16168e9c6316f2404e9b03be5ff4665904965804411056b52ac4",
+        "interaction_hash": "ff1aee1f5a82af6ed53f9885461c85b43bf289ed9f36a3804bd05148764595f9"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 19,
+      "tool_based": {
+        "success": false,
+        "matches": 1,
+        "total_gt_calls": 4,
+        "total_interaction_calls": 43
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "2ea4e6bfacc06429b37f5bde9f50166353c9e25b7a626a82695f2247e655ab35",
+        "interaction_hash": "8b197ff59eaa5855b172c9777a762870aed1f1627b1ca05107815693cb83719e"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 20,
+      "tool_based": {
+        "success": false,
+        "matches": 0,
+        "total_gt_calls": 7,
+        "total_interaction_calls": 3
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "517cc910df898d48ac049db659c33d49e9069ce65b19ae144b38406e2fe59962",
+        "interaction_hash": "d034a04b02adc775f896164c47f9e7cae22dd16e47d9a29bb8d87f9092b54e55"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 21,
+      "tool_based": {
+        "success": false,
+        "matches": 1,
+        "total_gt_calls": 4,
+        "total_interaction_calls": 23
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "826857058db17e255b64360ba99b9b7209b485254ef508e6eb6c33b064fb1b06",
+        "interaction_hash": "944dbc74068a447006c34f41b9f5e25e7e4d5a28efb32617d80603b29b4cff90"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 22,
+      "tool_based": {
+        "success": true,
+        "matches": 4,
+        "total_gt_calls": 4,
+        "total_interaction_calls": 27
+      },
+      "result_based": {
+        "success": true,
+        "gt_hash": "679abe7957ee9c3a50ca242bfd65d8694ac88fba1ae9bdd3b8117178c8c9a001",
+        "interaction_hash": "679abe7957ee9c3a50ca242bfd65d8694ac88fba1ae9bdd3b8117178c8c9a001"
+      },
+      "joint_success": true,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 23,
+      "tool_based": {
+        "success": false,
+        "matches": 0,
+        "total_gt_calls": 3,
+        "total_interaction_calls": 28
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "16645940b3b339f33ae7fdccc80846b02f4b142075d5ac3d5b69d17aa8edaa2a",
+        "interaction_hash": "ab2ef9bbd6f213403ed535ebfacc3721c3c3117944b305769b4722416088525a"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 24,
+      "tool_based": {
+        "success": true,
+        "matches": 5,
+        "total_gt_calls": 5,
+        "total_interaction_calls": 56
+      },
+      "result_based": {
+        "success": true,
+        "gt_hash": "608714060fb1b5e9034244d832e39c24a78d40bef1111d7586f82d8e627decb8",
+        "interaction_hash": "608714060fb1b5e9034244d832e39c24a78d40bef1111d7586f82d8e627decb8"
+      },
+      "joint_success": true,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 26,
+      "tool_based": {
+        "success": false,
+        "matches": 2,
+        "total_gt_calls": 11,
+        "total_interaction_calls": 66
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "4553f47b933a09c64f85e7520d060d3a57630a56f1a76287361edb9cc2d347dc",
+        "interaction_hash": "c8728b93b7f387157bbf0577f6ddbd774ced5b362db57bd023f9aa9f4c3501c9"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 27,
+      "tool_based": {
+        "success": false,
+        "matches": 0,
+        "total_gt_calls": 3,
+        "total_interaction_calls": 1
+      },
+      "result_based": {
+        "success": false,
+        "gt_hash": "b650a5bf6e18692697a8a7430f5edc7320f24321ab6f3152fd6b19634facd661",
+        "interaction_hash": "d034a04b02adc775f896164c47f9e7cae22dd16e47d9a29bb8d87f9092b54e55"
+      },
+      "joint_success": false,
+      "user_has_issue": false
+    },
+    {
+      "task_id": 28,
+      "tool_based": {
+        "success": true,
+        "matches": 4,
+        "total_gt_calls": 4,
+        "total_interaction_calls": 26
+      },
+      "result_based": {
+        "success": true,
+        "gt_hash": "d034a04b02adc775f896164c47f9e7cae22dd16e47d9a29bb8d87f9092b54e55",
+        "interaction_hash": "d034a04b02adc775f896164c47f9e7cae22dd16e47d9a29bb8d87f9092b54e55"
+      },
+      "joint_success": true,
+      "user_has_issue": false
+    }
+  ],
+  "micro_tool_stats": {
+    "total_correct_calls": 44,
+    "total_ground_truth_calls": 92,
+    "total_interaction_calls": 546,
+    "micro_accuracy": 0.4782608695652174,
+    "task_count": 20,
+    "avg_task_accuracy": 0.4900432900432901
+  },
+  "performance_metrics": {
+    "avg_user_response_time": 11.325050401687623,
+    "avg_agent_response_time": 327.9801321029663,
+    "avg_tokens_consumed": 0.0,
+    "avg_rounds_count": 5.6,
+    "avg_input_tokens": 335418.7,
+    "avg_output_tokens": 3115.1,
+    "avg_tool_calls_count": 27.3,
+    "avg_user_performance": {
+      "original_role_consistency_avg": 0.0,
+      "original_instruction_following_avg": 0.0,
+      "original_resilience_avg": 0.0,
+      "original_contextual_robustness_avg": 0.0,
+      "final_role_consistency_avg": 0.0,
+      "final_instruction_following_avg": 0.0,
+      "final_resilience_avg": 0.0,
+      "final_contextual_robustness_avg": 0.0
+    }
+  },
+  "scenario_stats": {
+    "per_scenario": [
+      {
+        "task_id": 1,
+        "tool_calls": 6,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 2,
+        "tool_calls": 7,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 3,
+        "tool_calls": 11,
+        "tokens_consumed": 0,
+        "is_success": true,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 5,
+        "tool_calls": 6,
+        "tokens_consumed": 0,
+        "is_success": true,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 7,
+        "tool_calls": 7,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 8,
+        "tool_calls": 6,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 11,
+        "tool_calls": 8,
+        "tokens_consumed": 0,
+        "is_success": true,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 12,
+        "tool_calls": 10,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 13,
+        "tool_calls": 8,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 15,
+        "tool_calls": 9,
+        "tokens_consumed": 0,
+        "is_success": true,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 16,
+        "tool_calls": 12,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 19,
+        "tool_calls": 10,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 20,
+        "tool_calls": 3,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 21,
+        "tool_calls": 12,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 22,
+        "tool_calls": 10,
+        "tokens_consumed": 0,
+        "is_success": true,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 23,
+        "tool_calls": 7,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 24,
+        "tool_calls": 11,
+        "tokens_consumed": 0,
+        "is_success": true,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 26,
+        "tool_calls": 11,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 27,
+        "tool_calls": 1,
+        "tokens_consumed": 0,
+        "is_success": false,
+        "user_has_issue": false
+      },
+      {
+        "task_id": 28,
+        "tool_calls": 10,
+        "tokens_consumed": 0,
+        "is_success": true,
+        "user_has_issue": false
+      }
+    ],
+    "success_scenarios": {
+      "total_tool_calls": 65,
+      "total_tokens": 0,
+      "count": 7,
+      "avg_tool_calls": 9.285714285714286,
+      "avg_tokens": 0.0
+    },
+    "failure_scenarios": {
+      "total_tool_calls": 100,
+      "total_tokens": 0,
+      "count": 13,
+      "avg_tool_calls": 7.6923076923076925,
+      "avg_tokens": 0.0
+    }
+  },
+  "filtered_user_issue": {
+    "user_issue_count": 0,
+    "total_valid_scenarios": 20,
+    "user_issue_ratio": 0.0,
+    "filtered_valid_scenarios": 20,
+    "filtered_tool_based_success_count": 7,
+    "filtered_tool_based_success_rate": 0.35,
+    "filtered_result_based_success_count": 8,
+    "filtered_result_based_success_rate": 0.4,
+    "filtered_joint_success_count": 7,
+    "filtered_joint_success_rate": 0.35,
+    "filtered_micro_accuracy": 0.4782608695652174,
+    "filtered_avg_task_accuracy": 0.4900432900432901
+  }
+}

@@ -1,0 +1,5 @@
+jsonlines
+tqdm
+json-repair
+Pillow
+openai

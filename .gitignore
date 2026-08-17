@@ -1,0 +1,9 @@
+# Local media datasets
+/AndroTMem/data/images/
+/EgoBench/videos/
+
+# Generated local files
+**/__pycache__/
+*.py[cod]
+.DS_Store
+**/.vscode/
