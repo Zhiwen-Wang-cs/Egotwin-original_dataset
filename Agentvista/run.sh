@@ -23,9 +23,10 @@ export VERIFIER_END_POINT="${VERIFIER_END_POINT:-$REASONING_END_POINT}"
 # export ENABLED_TOOLS="web_search,image_search,visit,code_interpreter"
 
 # Paths (override as needed)
-# Defaults point to the dataset converted by scripts/convert_agentvista_parquet.py
-INPUT_FILE="${INPUT_FILE:-./datasets/val.json}"
-IMAGE_FOLDER="${IMAGE_FOLDER:-./datasets/images}"
+# Defaults point to the canonical sibling dataset directory.
+DATASET_ROOT="${DATASET_ROOT:-../../Egotwin_original_dataset}"
+INPUT_FILE="${INPUT_FILE:-$DATASET_ROOT/splits/agentvista/test/val.json}"
+IMAGE_FOLDER="${IMAGE_FOLDER:-$DATASET_ROOT/Agentvista/dataset/images}"
 OUTPUT_DIR="${OUTPUT_DIR:-output}"
 
 mkdir -p "$OUTPUT_DIR"

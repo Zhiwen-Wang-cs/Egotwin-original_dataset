@@ -1,21 +1,21 @@
 # AgentVista 通用使用教程
 
-## 数据说明
+以下命令默认在 `Egotwin_original_dataset_Code/Agentvista/` 目录中执行。
 
-当前目录已包含可直接运行的数据：
+## 数据路径
 
-- `datasets/train.json`：142个训练任务，共187个图片引用。
-- `datasets/val.json`：209个修订后的验证任务，共307个图片引用。
-- `datasets/images/`：训练集和验证集使用的494张图片。
+处理好的训练/测试 JSON 和图片位于相邻的原始数据目录，而不是当前代码目录：
 
-`datasets/val.json` 包含人工修订后的题目和 GT，可直接用于推理。不要使用 `scripts/convert_agentvista_parquet.py` 的默认输出参数重新转换，否则会覆盖当前修订版 `datasets/val.json`。
+- `../../Egotwin_original_dataset/splits/agentvista/train/train.json`：142 个训练任务，共 187 个图片引用。
+- `../../Egotwin_original_dataset/splits/agentvista/test/val.json`：209 个修订后的验证任务，共 307 个图片引用。
+- `../../Egotwin_original_dataset/Agentvista/dataset/images/`：训练集和验证集使用的 494 张图片。
+
+`val.json` 包含人工修订后的题目和 GT，可直接用于推理。如需重新转换原始 Parquet 分片，请使用新的输出路径，避免覆盖已修订数据。
 
 ## 安装依赖
 
 ```bash
-cd /data/zhiwen.wang/paper_reproduction/Egotwin_original_dataset_Code/Agentvista
-
-/home/czb/.conda/envs/agentvista/bin/pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ## API 配置
@@ -47,14 +47,12 @@ export VERIFIER_END_POINT="https://YOUR_ENDPOINT/v1/chat/completions"
 
 ## 单条试运行
 
-首次使用时，建议先用独立输出目录运行1个任务：
+首次使用时，建议先用独立输出目录运行 1 个任务：
 
 ```bash
-cd /data/zhiwen.wang/paper_reproduction/Egotwin_original_dataset_Code/Agentvista
-
-/home/czb/.conda/envs/agentvista/bin/python infer.py \
-  --input-file datasets/val.json \
-  --image-folder datasets/images \
+python infer.py \
+  --input-file ../../Egotwin_original_dataset/splits/agentvista/test/val.json \
+  --image-folder ../../Egotwin_original_dataset/Agentvista/dataset/images \
   --output-dir output/smoke_test \
   --max-samples 1 \
   --max-turns 30
@@ -63,11 +61,9 @@ cd /data/zhiwen.wang/paper_reproduction/Egotwin_original_dataset_Code/Agentvista
 ## 完整运行验证集
 
 ```bash
-cd /data/zhiwen.wang/paper_reproduction/Egotwin_original_dataset_Code/Agentvista
-
-/home/czb/.conda/envs/agentvista/bin/python infer.py \
-  --input-file datasets/val.json \
-  --image-folder datasets/images \
+python infer.py \
+  --input-file ../../Egotwin_original_dataset/splits/agentvista/test/val.json \
+  --image-folder ../../Egotwin_original_dataset/Agentvista/dataset/images \
   --output-dir output/gpt-5.6-sol \
   --max-turns 30 \
   --max-images 100 \
@@ -79,13 +75,17 @@ cd /data/zhiwen.wang/paper_reproduction/Egotwin_original_dataset_Code/Agentvista
 
 ## 使用批量脚本
 
-`run.sh` 默认运行 `datasets/val.json`，使用 `datasets/images/`，并开启断点续跑。
+`run.sh` 默认使用原始数据目录中的验证 JSON 和图片目录，并开启断点续跑：
 
 ```bash
-cd /data/zhiwen.wang/paper_reproduction/Egotwin_original_dataset_Code/Agentvista
+OUTPUT_DIR=output/gpt-5.6-sol bash run.sh
+```
 
-INPUT_FILE=datasets/val.json \
-IMAGE_FOLDER=datasets/images \
+也可以显式覆盖数据路径：
+
+```bash
+INPUT_FILE=../../Egotwin_original_dataset/splits/agentvista/test/val.json \
+IMAGE_FOLDER=../../Egotwin_original_dataset/Agentvista/dataset/images \
 OUTPUT_DIR=output/gpt-5.6-sol \
 bash run.sh
 ```
@@ -138,15 +138,15 @@ output/gpt-5.6-sol/
 
 `--skip-completed` 以每个 `<question_id>/` 目录为断点依据，但当前代码每次会用“本次新完成的任务”重写 `results.jsonl` 和 `summary_metrics.json`。因此续跑后这两个聚合文件不一定包含全部历史任务；检查单任务时应以各任务目录下的 `traj.jsonl` 和 `metrics.json` 为准。
 
-## 安全转换原始Parquet数据
+## 安全转换原始 Parquet 数据
 
-如确实需要重新转换 `datasets/data/` 中的Parquet文件，请使用新的输出路径：
+如确实需要重新转换 `datasets/data/` 中的 Parquet 文件，请使用新的输出路径：
 
 ```bash
-/home/czb/.conda/envs/agentvista/bin/python scripts/convert_agentvista_parquet.py \
+python scripts/convert_agentvista_parquet.py \
   --data-dir datasets/data \
   --output-file datasets/converted_val.json \
   --image-dir datasets/converted_images
 ```
 
-该命令不会覆盖当前修订版 `datasets/val.json` 和 `datasets/images/`。
+该命令不会覆盖原始数据目录中的修订版 `val.json` 和图片。

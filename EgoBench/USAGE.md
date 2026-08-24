@@ -2,12 +2,12 @@
 
 当前教程使用 `gpt-5.6-sol` 作为服务智能体，并通过 `image_base64` 模式将视频按每秒一帧转换为图片输入。模拟用户和服务智能体分别调用独立的 OpenAI 兼容接口。
 
+以下命令默认在 `Egotwin_original_dataset_Code/EgoBench/` 目录中执行。
+
 ## 安装依赖
 
 ```bash
-cd /data/zhiwen.wang/paper_reproduction/Egotwin_original_dataset_Code/EgoBench
-
-/home/czb/.conda/envs/egolink/bin/pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ffmpeg -version
 ```
 
@@ -15,26 +15,20 @@ ffmpeg -version
 
 ## API 配置
 
-当前配置从环境变量读取模拟用户和服务智能体的 API 密钥。如已在 `egolink` 环境的激活脚本中配置，可直接加载：
-
-```bash
-source /home/czb/.conda/envs/egolink/etc/conda/activate.d/env_vars.sh
-```
-
-主要环境变量：
+当前配置从环境变量读取模拟用户和服务智能体的 API 配置：
 
 - `SILICON_API_KEY`：模拟用户 API 密钥。
 - `SILICON_API_URL`：模拟用户 API 地址。
 - `SILICON_MODEL_NAME`：模拟用户模型名称。
 - `XJY_API_KEY`：GPT-5.6 Sol 服务智能体 API 密钥。
-- `LLM_MAX_RETRIES`：可选，模型调用最大重试次数，默认为12。
+- `LLM_MAX_RETRIES`：可选，模型调用最大重试次数，默认为 `12`。
+
+如果 Conda 环境已配置这些变量，运行前激活对应环境即可。
 
 ## 运行单个任务
 
 ```bash
-cd /data/zhiwen.wang/paper_reproduction/Egotwin_original_dataset_Code/EgoBench
-
-/home/czb/.conda/envs/egolink/bin/python run/multi_agent.py \
+python run/multi_agent.py \
   --scenario retail \
   --scenario_number 1 \
   --num_tasks 1,1 \
@@ -51,7 +45,7 @@ results/gpt-5.6-sol/retail1_easy_task_1-1.json
 ## 运行完整场景
 
 ```bash
-/home/czb/.conda/envs/egolink/bin/python run/multi_agent.py \
+python run/multi_agent.py \
   --scenario retail \
   --scenario_number 1 \
   --num_tasks 0 \
@@ -70,8 +64,8 @@ results/gpt-5.6-sol/retail1_easy_task_all.json
 - `--scenario`：支持 `retail`、`kitchen`、`restaurant` 和 `order`。
 - `--scenario_number`：指定场景编号。
 - `--num_tasks 0`：运行当前场景的全部任务。
-- `--num_tasks 10`：运行前10个任务。
-- `--num_tasks 5,10`：运行 task ID 5至10。
+- `--num_tasks 10`：运行前 10 个任务。
+- `--num_tasks 5,10`：运行 task ID 5 至 10。
 - `--service_model_name gpt-5.6-sol`：使用 GPT-5.6 Sol 服务智能体。
 - `--video_model image_base64`：每秒抽取一张视频帧并以 Base64 图片发送。
 - `--multi_agent_user`：可选，检查并纠正模拟用户回答。
@@ -81,20 +75,14 @@ results/gpt-5.6-sol/retail1_easy_task_all.json
 
 ## 评测已有结果
 
-最终评测使用 `retail6`、`retail10`、`kitchen4`、`restaurant5` 和 `order2` 中指定的96个任务：
+最终评测使用 `retail6`、`retail10`、`kitchen4`、`restaurant5` 和 `order2` 中指定的 96 个任务：
 
 ```bash
-cd /data/zhiwen.wang/paper_reproduction/Egotwin_original_dataset_Code/EgoBench/analysis_scripts
-
-/home/czb/.conda/envs/egolink/bin/python evaluate_interaction_test.py
+cd analysis_scripts
+python evaluate_interaction_test.py
+cd ..
 ```
 
-评测结果保存在：
-
-```text
-/data/zhiwen.wang/paper_reproduction/Egotwin_original_dataset_Code/EgoBench/eval_result/gpt-5.6-sol
-```
-
-现有结果为 Joint `38.54%`（37/96）、Tool `39.58%`、Result `44.79%`。
+评测结果保存在 `eval_result/gpt-5.6-sol/`。已验证结果为 Joint `38.54%`（37/96）、Tool `39.58%`、Result `44.79%`。
 
 `evaluate_interaction_test.py` 使用 `scenarios/test_GT/`，并读取不带 `_task_*` 后缀的完整结果文件。最终五个场景应使用该脚本评测。
