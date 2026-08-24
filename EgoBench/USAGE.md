@@ -13,6 +13,15 @@ ffmpeg -version
 
 `image_base64` 模式依赖 FFmpeg；代码会每秒抽取一张 JPEG 图片并发送给服务智能体。
 
+## 视频配置
+
+GitHub 代码仓库不包含视频。默认 `VIDEO_MODE=url`，使用代码中已配置的视频 URL。如果 ModelScope 数据集与代码仓库位于同一根目录，可改用本地视频：
+
+```bash
+export VIDEO_MODE=local
+export VIDEO_LOCAL_PATH=../../Egotwin_original_dataset/EgoBench/videos
+```
+
 ## API 配置
 
 当前配置从环境变量读取模拟用户和服务智能体的 API 配置：
@@ -22,6 +31,8 @@ ffmpeg -version
 - `SILICON_MODEL_NAME`：模拟用户模型名称。
 - `XJY_API_KEY`：GPT-5.6 Sol 服务智能体 API 密钥。
 - `LLM_MAX_RETRIES`：可选，模型调用最大重试次数，默认为 `12`。
+- `VIDEO_MODE`：`url`（默认）或 `local`。
+- `VIDEO_LOCAL_PATH`：本地视频目录，仅在 `VIDEO_MODE=local` 时使用。
 
 如果 Conda 环境已配置这些变量，运行前激活对应环境即可。
 

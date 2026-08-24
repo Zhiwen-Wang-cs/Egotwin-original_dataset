@@ -8,8 +8,8 @@
   <a href="https://github.com/hkust-nlp/AgentVista">
     <img src="https://img.shields.io/badge/AgentVista-000000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
   </a>
-  <a href="https://huggingface.co/datasets/Warrieryes/AgentVista">
-    <img src="https://img.shields.io/badge/AgentVista_Dataset-fcd022?style=for-the-badge&logo=huggingface&logoColor=000" alt="Hugging Face">
+  <a href="https://modelscope.cn/datasets/whale12/Egotwin-original_dataset/files">
+    <img src="https://img.shields.io/badge/EgoTwin_Dataset-624AFF?style=for-the-badge" alt="ModelScope">
   </a>
   <a href="https://agentvista-bench.github.io/">
     <img src="https://img.shields.io/badge/Webpage-blue?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Webpage">
@@ -124,23 +124,21 @@ Performance on AgentVista (accuracy %). Domain abbreviations: **Comm.** (Commerc
 
 ## Dataset
 
-The AgentVista benchmark dataset is hosted on Hugging Face. Download it before running evaluation:
+The prepared AgentVista train/test JSON and images are hosted in the
+[EgoTwin dataset on ModelScope](https://modelscope.cn/datasets/whale12/Egotwin-original_dataset/files).
+Clone it next to this code repository using the expected directory name:
 
 ```bash
-pip install huggingface_hub
-huggingface-cli download Warrieryes/AgentVista --repo-type dataset --local-dir ./datasets
-
+cd ../..
+git clone https://modelscope.cn/datasets/whale12/Egotwin-original_dataset.git Egotwin_original_dataset
 ```
 
-The dataset includes task queries (JSON) and associated images. After downloading, your directory structure should look like:
+`run.sh` then reads these paths by default:
 
+```text
+../../Egotwin_original_dataset/splits/agentvista/test/val.json
+../../Egotwin_original_dataset/Agentvista/dataset/images/
 ```
-datasets/
-  val.json                   # Evaluation queries with ground truth
-  <image files>              # Referenced images
-```
-
-For more details, visit the dataset page: [https://huggingface.co/datasets/Warrieryes/AgentVista](https://huggingface.co/datasets/Warrieryes/AgentVista)
 
 ---
 

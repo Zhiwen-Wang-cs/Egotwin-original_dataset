@@ -37,3 +37,4 @@ Thumbs.db
 
 # Reference files (not part of the project)
 README (1).md
+scripts/convert_agentvista_parquet.py

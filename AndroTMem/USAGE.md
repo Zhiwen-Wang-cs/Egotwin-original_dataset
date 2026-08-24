@@ -14,6 +14,16 @@ python -m pip install -r evaluation/requirements.txt
 
 `evaluation/configs/gpt4o_cfg.py` 从环境变量读取 `XJY_API_URL` 和 `XJY_API_KEY`。请手动设置这两个变量，或激活已包含它们的环境。
 
+## 截图配置
+
+GitHub 代码仓库不包含截图。如果 ModelScope 数据集与代码仓库位于同一根目录，可在新鲜克隆的代码仓库中创建软链接：
+
+```bash
+ln -s ../../../Egotwin_original_dataset/AndroTMem/data/AndroTMem-Bench/images data/images
+```
+
+ModelScope 当前提供 10,591 张截图；另有 5 张因平台内容策略下线。
+
 ## 运行 291 个测试任务
 
 ```bash

@@ -10,7 +10,7 @@
 - `../../Egotwin_original_dataset/splits/agentvista/test/val.json`：209 个修订后的验证任务，共 307 个图片引用。
 - `../../Egotwin_original_dataset/Agentvista/dataset/images/`：训练集和验证集使用的 494 张图片。
 
-`val.json` 包含人工修订后的题目和 GT，可直接用于推理。如需重新转换原始 Parquet 分片，请使用新的输出路径，避免覆盖已修订数据。
+`val.json` 包含人工修订后的题目和 GT，可直接用于推理。
 
 ## 安装依赖
 
@@ -137,16 +137,3 @@ output/gpt-5.6-sol/
 ### 断点续跑注意事项
 
 `--skip-completed` 以每个 `<question_id>/` 目录为断点依据，但当前代码每次会用“本次新完成的任务”重写 `results.jsonl` 和 `summary_metrics.json`。因此续跑后这两个聚合文件不一定包含全部历史任务；检查单任务时应以各任务目录下的 `traj.jsonl` 和 `metrics.json` 为准。
-
-## 安全转换原始 Parquet 数据
-
-如确实需要重新转换 `datasets/data/` 中的 Parquet 文件，请使用新的输出路径：
-
-```bash
-python scripts/convert_agentvista_parquet.py \
-  --data-dir datasets/data \
-  --output-file datasets/converted_val.json \
-  --image-dir datasets/converted_images
-```
-
-该命令不会覆盖原始数据目录中的修订版 `val.json` 和图片。
