@@ -7,3 +7,16 @@
 *.py[cod]
 .DS_Store
 **/.vscode/
+
+# Environment files with secrets
+.env
+.env.*
+!.env.example
+
+# Generated runtime outputs
+/AndroTMem/outputs/
+/EgoBench/error_analysis/
+/EgoBench/eval_result/figures/
+
+# EgoBench smoke tests and partial task runs
+/EgoBench/results/*/*_task_*.json
