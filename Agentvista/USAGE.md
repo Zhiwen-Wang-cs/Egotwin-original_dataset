@@ -1,26 +1,26 @@
-# AgentVista 通用使用教程
+# AgentVista-SAGE 使用说明
 
-以下命令默认在 `Egotwin_original_dataset_Code/Agentvista/` 目录中执行。
+除准备数据外，以下命令均在 `<code_project_path>/Agentvista/` 中执行。
+`<dataset_project_path>` 和 `<code_project_path>` 分别表示两个项目的本地根目录。
 
-## 数据路径
+## 准备数据
 
-处理好的训练/测试 JSON 和图片位于相邻的原始数据目录，而不是当前代码目录：
+将 Dataset 项目的正式数据复制到 Code 项目。将命令中的两个 `/path/to/...`
+替换为实际项目根路径。
 
-- `../../Egotwin_original_dataset/splits/agentvista/train/train.json`：142 个训练任务，共 187 个图片引用。
-- `../../Egotwin_original_dataset/splits/agentvista/test/val.json`：209 个修订后的验证任务，共 307 个图片引用。
-- `../../Egotwin_original_dataset/Agentvista/dataset/images/`：训练集和验证集使用的 494 张图片。
-
-`val.json` 包含人工修订后的题目和 GT，可直接用于推理。
+```bash
+mkdir -p /path/to/code-project/Agentvista/data
+cp -a /path/to/dataset-project/Agentvista/data/. \
+  /path/to/code-project/Agentvista/data/
+```
 
 ## 安装依赖
 
 ```bash
-python -m pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
 ## API 配置
-
-推理模型接口需要支持 OpenAI 兼容的 Chat Completions 格式。`REASONING_END_POINT` 应填写完整的 `/chat/completions` 地址。
 
 ```bash
 export REASONING_MODEL_NAME="gpt-5.6-sol"
@@ -31,109 +31,73 @@ export SERPAPI_KEY="YOUR_SERPER_KEY"
 export JINA_API_KEY="YOUR_JINA_KEY"
 ```
 
-- `REASONING_MODEL_NAME`、`REASONING_API_KEY` 和 `REASONING_END_POINT`：必填。
-- `SERPAPI_KEY`：对应 Serper.dev API，用于网页搜索和图片搜索。变量名称为 `SERPAPI_KEY`，但不是 SerpApi 服务。
-- `JINA_API_KEY`：可选，用于网页内容抽取的后备通道。
-
-如需使用模型自动评分，再配置：
+如果未设置 `REASONING_API_KEY` 和 `REASONING_END_POINT`，推理入口会回退读取
+`XYW_API_KEY` 和 `XYW_API_URL`。使用 `ENABLED_TOOLS` 可以选择工具：
 
 ```bash
-export VERIFIER_MODEL_NAME="YOUR_VERIFIER_MODEL"
-export VERIFIER_API_KEY="YOUR_VERIFIER_API_KEY"
-export VERIFIER_END_POINT="https://YOUR_ENDPOINT/v1/chat/completions"
+export ENABLED_TOOLS="web_search,image_search,visit,code_interpreter"
 ```
 
-未配置 verifier 时仍可正常推理，但 `accuracy_score` 不会产生有效的自动评分结果。
+## 运行推理
 
-## 单条试运行
-
-首次使用时，建议先用独立输出目录运行 1 个任务：
+单条冒烟测试：
 
 ```bash
-python infer.py \
-  --input-file ../../Egotwin_original_dataset/splits/agentvista/test/val.json \
-  --image-folder ../../Egotwin_original_dataset/Agentvista/dataset/images \
+python3 run/infer.py \
   --output-dir output/smoke_test \
-  --max-samples 1 \
-  --max-turns 30
+  --max-samples 1
 ```
 
-## 完整运行验证集
+完整 209 条测试集：
 
 ```bash
-python infer.py \
-  --input-file ../../Egotwin_original_dataset/splits/agentvista/test/val.json \
-  --image-folder ../../Egotwin_original_dataset/Agentvista/dataset/images \
+python3 run/infer.py \
   --output-dir output/gpt-5.6-sol \
   --max-turns 30 \
-  --max-images 100 \
-  --max-total-tokens 65536 \
   --skip-completed
 ```
 
-建议不同模型使用不同的 `--output-dir`，避免断点记录和汇总文件相互覆盖。
-
-## 使用批量脚本
-
-`run.sh` 默认使用原始数据目录中的验证 JSON 和图片目录，并开启断点续跑：
+也可以使用：
 
 ```bash
 OUTPUT_DIR=output/gpt-5.6-sol bash run.sh
 ```
 
-也可以显式覆盖数据路径：
-
-```bash
-INPUT_FILE=../../Egotwin_original_dataset/splits/agentvista/test/val.json \
-IMAGE_FOLDER=../../Egotwin_original_dataset/Agentvista/dataset/images \
-OUTPUT_DIR=output/gpt-5.6-sol \
-bash run.sh
-```
-
-`run.sh` 会在未显式设置 verifier 时复用推理 API 凭据，并默认使用 `openai/gpt-4.1` 评分。如果当前接口不支持该模型，请在运行前显式设置 `VERIFIER_MODEL_NAME`。
-
-## 常用参数
-
-- `--input-file`：JSON 或 JSONL 数据集路径。
-- `--image-folder`：数据中 `images` 字段所引用的图片根目录。
-- `--output-dir`：任务轨迹和汇总结果目录。
-- `--max-samples`：只运行输入数据的前 N 条，适合冒烟测试。
-- `--max-turns`：单个任务的最大推理轮数。
-- `--max-images`：单个任务过程中允许保留的最大图片数。
-- `--max-total-tokens`：单个任务的总 token 上限。
-- `--skip-completed`：当任务目录同时存在有效 `traj.jsonl` 和 `metrics.json` 时跳过该任务。
-
-## 输入格式
-
-JSON 数组或 JSONL 的每个任务应包含：
-
-```json
-{
-  "question_id": "agentvista_0000",
-  "problem": "<image>\nQuestion text",
-  "images": ["0000_00.png"],
-  "solution": "Ground-truth answer"
-}
-```
-
-`problem` 中的 `<image>` 占位符数量应与 `images` 列表数量一致。
-
-## 输出位置
+## 输出格式
 
 ```text
 output/gpt-5.6-sol/
 ├── agentvista_0000/
+│   ├── 0_injected_system_prompt.txt
+│   ├── original_image.jpg
 │   ├── traj.jsonl
 │   └── metrics.json
 ├── results.jsonl
 └── summary_metrics.json
 ```
 
-- `<question_id>/traj.jsonl`：完整模型对话、工具调用和返回结果。
-- `<question_id>/metrics.json`：单任务评分与分析。
-- `results.jsonl`：当次命令新完成任务的聚合结果。
-- `summary_metrics.json`：基于当次新完成任务计算的汇总指标。
+`traj.jsonl` 的第一条包含 `doc_id`；工具调用包含 `tool_name`、`parameters` 和
+`result`；最终回复包含完整 `<answer>` 标签。
 
-### 断点续跑注意事项
+## 运行评测
 
-`--skip-completed` 以每个 `<question_id>/` 目录为断点依据，但当前代码每次会用“本次新完成的任务”重写 `results.jsonl` 和 `summary_metrics.json`。因此续跑后这两个聚合文件不一定包含全部历史任务；检查单任务时应以各任务目录下的 `traj.jsonl` 和 `metrics.json` 为准。
+```bash
+PYTHONPATH="$(pwd):$(dirname "$(pwd)")" \
+python3 -m agents.evaluator.run_evaluation \
+  --output-root output/gpt-5.6-sol
+```
+
+评价器默认使用 `data/test.json`，并严格要求输出任务 ID 与 GT 完全一致。
+评测部分任务时，通过 `--gt-file` 提供对应的 GT 子集。
+
+## 回归测试
+
+```bash
+PYTHONPATH="$(pwd):$(dirname "$(pwd)")" \
+python3 -m unittest \
+  tests.test_data_loader \
+  tests.test_infer \
+  tests.test_reasoner \
+  tests.test_tool_loader \
+  agents.evaluator.evaluator_test -v
+```

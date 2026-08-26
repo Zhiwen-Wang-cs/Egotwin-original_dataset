@@ -31,17 +31,17 @@ import json
 # Model name for service agent
 # Default: Qwen3.5-397B-A17B
 # You can change this to any model you prefer
-SERVICE_MODEL_NAME = "gpt-5.6-sol"
+SERVICE_MODEL_NAME = os.environ.get("SILICON_MODEL_NAME", "gpt-5.6-sol")
 
 # API Key for service model
 # This should be set as an environment variable: export SERVICE_API_KEY="your-api-key"
 # If not set, will fall back to API_KEY
-SERVICE_API_KEY = os.environ.get("XJY_API_KEY")
+SERVICE_API_KEY = os.environ.get("SILICON_API_KEY")
 
 # Base URL for the API endpoint
 # Default: https://api.example.com/v1/chat/completions
 # For local deployment, set this to your local API endpoint
-SERVICE_API_BASE_URL =  "https://uu997501-92e6-32cf9095.bjb2.seetacloud.com:8443/v1"
+SERVICE_API_BASE_URL = os.environ.get("SILICON_API_URL")
 
 # Maximum tokens for service model responses
 SERVICE_MAX_TOKENS = 32768

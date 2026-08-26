@@ -1,96 +1,24 @@
 # EgoTwin 复现代码
 
-本目录包含 `EgoBench`、`AndroTMem` 和 `AgentVista` 三个基准的推理与评测代码。原始数据集统一保存在相邻的 `../Egotwin_original_dataset/` 目录中。
+本项目包含 EgoBench、AndroTMem、AgentVista 和 Ego2Web 的推理与评测代码。
+正式数据位于单独的 Dataset 项目。
+`<dataset_project_path>` 和 `<code_project_path>` 分别表示两个项目的本地根目录，
+不要假设它们的目录名称或相对位置。
 
-数据集下载：[ModelScope](https://modelscope.cn/datasets/whale12/Egotwin-original_dataset/files)
+运行前，按 Dataset 项目中对应 benchmark 的 README 将数据复制到 Code
+项目的本地运行位置。这些本地数据默认被 Git 忽略。
 
-## 整体目录
+## 项目导航
 
-```text
-paper_reproduction/
-├── Egotwin_original_dataset/          # 原始数据集
-│   ├── EgoBench/
-│   ├── AndroTMem/
-│   ├── Agentvista/
-│   └── splits/                       # 训练/测试标注
-└── Egotwin_original_dataset_Code/     # 推理与评测代码
-    ├── EgoBench/
-    ├── AndroTMem/
-    └── Agentvista/
-```
+| Benchmark | 项目说明 | Dataset 正式数据 | 数据划分 | 使用说明 | 评测结果 |
+| --- | --- | --- | --- | --- | --- |
+| EgoBench | [`EgoBench/README.md`](EgoBench/README.md) | `<dataset_project_path>/EgoBench/data/` 和 `videos/` | `<dataset_project_path>/splits/egobench/README.md` | [`EgoBench/USAGE.md`](EgoBench/USAGE.md) | [`EgoBench/EVAL_RESULT.md`](EgoBench/EVAL_RESULT.md) |
+| AndroTMem | [`AndroTMem/README.md`](AndroTMem/README.md) | `<dataset_project_path>/AndroTMem/data/` | `<dataset_project_path>/splits/androtmem/README.md` | [`AndroTMem/USAGE.md`](AndroTMem/USAGE.md) | [`AndroTMem/EVAL_RESULT.md`](AndroTMem/EVAL_RESULT.md) |
+| AgentVista | [`Agentvista/README_CN.md`](Agentvista/README_CN.md) | `<dataset_project_path>/Agentvista/data/` | `<dataset_project_path>/splits/agentvista/README.md` | [`Agentvista/USAGE.md`](Agentvista/USAGE.md) | [`Agentvista/EVAL_RESULT.md`](Agentvista/EVAL_RESULT.md) |
+| Ego2Web | [`Ego2Web/README.md`](Ego2Web/README.md) | `<dataset_project_path>/Ego2Web/data/` | `<dataset_project_path>/splits/ego2web/README.md` | [`Ego2Web/USAGE.md`](Ego2Web/USAGE.md) | [`Ego2Web/EVAL_RESULT.md`](Ego2Web/EVAL_RESULT.md) |
 
-本文档中的路径默认相对于 `Egotwin_original_dataset_Code/`，避免使用与机器绑定的绝对路径。
+## 文档分工
 
-| 基准 | 代码目录 | 原始数据 | 使用说明 |
-|---|---|---|---|
-| EgoBench | `EgoBench/` | `../Egotwin_original_dataset/EgoBench/` 和 `../Egotwin_original_dataset/splits/egobench/` | [`EgoBench/USAGE.md`](EgoBench/USAGE.md) |
-| AndroTMem | `AndroTMem/` | `../Egotwin_original_dataset/AndroTMem/` 和 `../Egotwin_original_dataset/splits/androtmem/` | [`AndroTMem/USAGE.md`](AndroTMem/USAGE.md) |
-| AgentVista | `Agentvista/` | `../Egotwin_original_dataset/Agentvista/` 和 `../Egotwin_original_dataset/splits/agentvista/` | [`Agentvista/USAGE.md`](Agentvista/USAGE.md) |
-
-## EgoBench 框架
-
-```text
-EgoBench/
-├── scenarios/
-│   ├── final/                 # 交互任务
-│   └── test_GT/               # 官方评测标注
-├── tools/                     # 零售、厨房、餐厅和点餐工具
-├── run/                       # 多智能体交互代码
-├── config/                    # 用户智能体和服务智能体配置
-├── analysis_scripts/          # 评测与结果分析
-├── results/                   # 推理结果
-├── eval_result/               # 评测结果
-├── run_all_scenarios.sh       # 批量运行入口
-├── USAGE.md
-└── EVAL_RESULT.md
-```
-
-EgoBench 通过场景 JSON、视频、工具和可变数据库定义多轮用户—服务智能体交互。评测同时检查工具调用和最终数据库状态。标准划分包含 219 个训练任务和 309 个测试任务。
-
-视频不包含在 GitHub 代码仓库中；可使用默认视频 URL，或从 ModelScope 数据目录读取本地视频。
-
-原始框架说明：[`EgoBench/README.md`](EgoBench/README.md)
-
-## AndroTMem 框架
-
-```text
-AndroTMem/
-├── data/
-│   ├── merged_anno.jsonl       # 678 个训练任务 + 291 个测试任务
-│   └── selected_291.jsonl      # 291-task 测试子集
-├── evaluation/
-│   ├── backends/               # 模型后端
-│   ├── configs/                # 模型、图片和输出配置
-│   ├── run_eval.py             # 推理入口
-│   └── evaluate_predictions.py # AMS/TCR 评测入口
-├── results/                   # 已完成的 291-task 预测结果
-├── USAGE.md
-└── EVAL_RESULT.md
-```
-
-代码仓库包含 JSONL 标注，但不包含截图。每个步骤通过 `image_name` 关联 ModelScope 数据集中的截图。评测指标为动作匹配分数 AMS 和任务完成率 TCR。
-
-## AgentVista 框架
-
-```text
-Agentvista/
-├── engine/                    # 模型调用与单任务处理
-├── tools/                     # 网页、图片、页面访问和代码工具
-├── configs/                   # 工具配置
-├── prompts/                   # 推理提示词
-├── infer.py                   # 推理入口
-├── run.sh                     # 批量运行入口
-└── USAGE.md
-```
-
-请直接使用 ModelScope 数据目录中的文件：
-
-```text
-../Egotwin_original_dataset/splits/agentvista/train/train.json
-../Egotwin_original_dataset/splits/agentvista/test/val.json
-../Egotwin_original_dataset/Agentvista/dataset/images/
-```
-
-从 `Agentvista/` 目录运行时，上述路径以 `../../Egotwin_original_dataset/` 开头。`USAGE.md` 已直接使用这些统一路径，无需复制数据。
-
-原始框架说明：[`Agentvista/README.md`](Agentvista/README.md)
+- `README.md` 或 `README_CN.md`：项目用途、架构和实现边界。
+- `USAGE.md`：数据准备、安装、推理和评测命令。
+- `EVAL_RESULT.md`：已完成复现的数据范围、评测方法和核心结果。

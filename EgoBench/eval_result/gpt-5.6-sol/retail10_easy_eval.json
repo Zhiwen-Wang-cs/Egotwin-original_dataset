@@ -3,76 +3,71 @@
   "valid_scenarios": 20,
   "invalid_scenarios": [],
   "tool_based": {
-    "success_count": 9,
+    "success_count": 11,
     "partial_matches": [
       {
         "task_id": 1,
-        "matches": 3,
-        "total": 6
+        "matches": 5,
+        "total": 7
       },
       {
         "task_id": 2,
-        "matches": 3,
-        "total": 5
-      },
-      {
-        "task_id": 4,
-        "matches": 3,
-        "total": 4
+        "matches": 5,
+        "total": 7
       },
       {
         "task_id": 6,
-        "matches": 3,
-        "total": 4
+        "matches": 4,
+        "total": 5
       },
       {
         "task_id": 9,
-        "matches": 2,
-        "total": 3
+        "matches": 4,
+        "total": 5
       },
       {
         "task_id": 11,
-        "matches": 4,
-        "total": 6
-      },
-      {
-        "task_id": 14,
-        "matches": 4,
-        "total": 5
+        "matches": 5,
+        "total": 7
       },
       {
         "task_id": 15,
-        "matches": 3,
-        "total": 8
+        "matches": 5,
+        "total": 7
       },
       {
         "task_id": 16,
-        "matches": 1,
-        "total": 3
+        "matches": 3,
+        "total": 5
+      },
+      {
+        "task_id": 20,
+        "matches": 2,
+        "total": 4
       },
       {
         "task_id": 22,
-        "matches": 3,
-        "total": 5
+        "matches": 5,
+        "total": 7
       }
     ],
-    "success_rate": 0.45
+    "success_rate": 0.55
   },
   "result_based": {
     "success_count": 11,
     "success_rate": 0.55
   },
   "joint_success": {
-    "success_count": 9,
-    "success_rate": 0.45
+    "success_count": 11,
+    "success_rate": 0.55
   },
   "detailed_results": [
     {
       "task_id": 1,
       "tool_based": {
         "success": false,
-        "matches": 3,
-        "total_gt_calls": 6,
+        "matches": 5,
+        "total_gt_calls": 7,
         "total_interaction_calls": 27
       },
       "result_based": {
@@ -87,8 +82,8 @@
       "task_id": 2,
       "tool_based": {
         "success": false,
-        "matches": 3,
-        "total_gt_calls": 5,
+        "matches": 5,
+        "total_gt_calls": 7,
         "total_interaction_calls": 58
       },
       "result_based": {
@@ -103,8 +98,8 @@
       "task_id": 3,
       "tool_based": {
         "success": true,
-        "matches": 2,
-        "total_gt_calls": 2,
+        "matches": 4,
+        "total_gt_calls": 4,
         "total_interaction_calls": 30
       },
       "result_based": {
@@ -118,8 +113,8 @@
     {
       "task_id": 4,
       "tool_based": {
-        "success": false,
-        "matches": 3,
+        "success": true,
+        "matches": 4,
         "total_gt_calls": 4,
         "total_interaction_calls": 21
       },
@@ -128,15 +123,15 @@
         "gt_hash": "909b5f6e740af73308b2af8418a648b8d4c1b41698a77158006c7a9b3004172d",
         "interaction_hash": "909b5f6e740af73308b2af8418a648b8d4c1b41698a77158006c7a9b3004172d"
       },
-      "joint_success": false,
+      "joint_success": true,
       "user_has_issue": false
     },
     {
       "task_id": 6,
       "tool_based": {
         "success": false,
-        "matches": 3,
-        "total_gt_calls": 4,
+        "matches": 4,
+        "total_gt_calls": 5,
         "total_interaction_calls": 96
       },
       "result_based": {
@@ -151,8 +146,8 @@
       "task_id": 7,
       "tool_based": {
         "success": true,
-        "matches": 2,
-        "total_gt_calls": 2,
+        "matches": 4,
+        "total_gt_calls": 4,
         "total_interaction_calls": 49
       },
       "result_based": {
@@ -167,8 +162,8 @@
       "task_id": 8,
       "tool_based": {
         "success": true,
-        "matches": 6,
-        "total_gt_calls": 6,
+        "matches": 7,
+        "total_gt_calls": 7,
         "total_interaction_calls": 33
       },
       "result_based": {
@@ -183,8 +178,8 @@
       "task_id": 9,
       "tool_based": {
         "success": false,
-        "matches": 2,
-        "total_gt_calls": 3,
+        "matches": 4,
+        "total_gt_calls": 5,
         "total_interaction_calls": 33
       },
       "result_based": {
@@ -199,8 +194,8 @@
       "task_id": 10,
       "tool_based": {
         "success": true,
-        "matches": 2,
-        "total_gt_calls": 2,
+        "matches": 4,
+        "total_gt_calls": 4,
         "total_interaction_calls": 19
       },
       "result_based": {
@@ -215,8 +210,8 @@
       "task_id": 11,
       "tool_based": {
         "success": false,
-        "matches": 4,
-        "total_gt_calls": 6,
+        "matches": 5,
+        "total_gt_calls": 7,
         "total_interaction_calls": 27
       },
       "result_based": {
@@ -231,8 +226,8 @@
       "task_id": 13,
       "tool_based": {
         "success": true,
-        "matches": 2,
-        "total_gt_calls": 2,
+        "matches": 4,
+        "total_gt_calls": 4,
         "total_interaction_calls": 18
       },
       "result_based": {
@@ -246,9 +241,9 @@
     {
       "task_id": 14,
       "tool_based": {
-        "success": false,
-        "matches": 4,
-        "total_gt_calls": 5,
+        "success": true,
+        "matches": 6,
+        "total_gt_calls": 6,
         "total_interaction_calls": 60
       },
       "result_based": {
@@ -256,15 +251,15 @@
         "gt_hash": "85c59c80dec9afe5dcd511ed6bc9bd0b2dea1d690cb97dc1466af673c91b7cc0",
         "interaction_hash": "85c59c80dec9afe5dcd511ed6bc9bd0b2dea1d690cb97dc1466af673c91b7cc0"
       },
-      "joint_success": false,
+      "joint_success": true,
       "user_has_issue": false
     },
     {
       "task_id": 15,
       "tool_based": {
         "success": false,
-        "matches": 3,
-        "total_gt_calls": 8,
+        "matches": 5,
+        "total_gt_calls": 7,
         "total_interaction_calls": 35
       },
       "result_based": {
@@ -279,8 +274,8 @@
       "task_id": 16,
       "tool_based": {
         "success": false,
-        "matches": 1,
-        "total_gt_calls": 3,
+        "matches": 3,
+        "total_gt_calls": 5,
         "total_interaction_calls": 33
       },
       "result_based": {
@@ -295,8 +290,8 @@
       "task_id": 17,
       "tool_based": {
         "success": true,
-        "matches": 4,
-        "total_gt_calls": 4,
+        "matches": 5,
+        "total_gt_calls": 5,
         "total_interaction_calls": 63
       },
       "result_based": {
@@ -311,8 +306,8 @@
       "task_id": 19,
       "tool_based": {
         "success": true,
-        "matches": 6,
-        "total_gt_calls": 6,
+        "matches": 7,
+        "total_gt_calls": 7,
         "total_interaction_calls": 31
       },
       "result_based": {
@@ -327,8 +322,8 @@
       "task_id": 20,
       "tool_based": {
         "success": false,
-        "matches": 0,
-        "total_gt_calls": 2,
+        "matches": 2,
+        "total_gt_calls": 4,
         "total_interaction_calls": 42
       },
       "result_based": {
@@ -343,8 +338,8 @@
       "task_id": 21,
       "tool_based": {
         "success": true,
-        "matches": 3,
-        "total_gt_calls": 3,
+        "matches": 4,
+        "total_gt_calls": 4,
         "total_interaction_calls": 75
       },
       "result_based": {
@@ -359,8 +354,8 @@
       "task_id": 22,
       "tool_based": {
         "success": false,
-        "matches": 3,
-        "total_gt_calls": 5,
+        "matches": 5,
+        "total_gt_calls": 7,
         "total_interaction_calls": 35
       },
       "result_based": {
@@ -375,8 +370,8 @@
       "task_id": 23,
       "tool_based": {
         "success": true,
-        "matches": 3,
-        "total_gt_calls": 3,
+        "matches": 4,
+        "total_gt_calls": 4,
         "total_interaction_calls": 47
       },
       "result_based": {
@@ -389,12 +384,12 @@
     }
   ],
   "micro_tool_stats": {
-    "total_correct_calls": 59,
-    "total_ground_truth_calls": 81,
+    "total_correct_calls": 91,
+    "total_ground_truth_calls": 107,
     "total_interaction_calls": 832,
-    "micro_accuracy": 0.7283950617283951,
+    "micro_accuracy": 0.8504672897196262,
     "task_count": 20,
-    "avg_task_accuracy": 0.7520833333333334
+    "avg_task_accuracy": 0.8635714285714284
   },
   "performance_metrics": {
     "avg_user_response_time": 9.412135398387909,
@@ -442,7 +437,7 @@
         "task_id": 4,
         "tool_calls": 10,
         "tokens_consumed": 0,
-        "is_success": false,
+        "is_success": true,
         "user_has_issue": false
       },
       {
@@ -498,7 +493,7 @@
         "task_id": 14,
         "tool_calls": 13,
         "tokens_consumed": 0,
-        "is_success": false,
+        "is_success": true,
         "user_has_issue": false
       },
       {
@@ -559,17 +554,17 @@
       }
     ],
     "success_scenarios": {
-      "total_tool_calls": 96,
+      "total_tool_calls": 119,
       "total_tokens": 0,
-      "count": 9,
-      "avg_tool_calls": 10.666666666666666,
+      "count": 11,
+      "avg_tool_calls": 10.818181818181818,
       "avg_tokens": 0.0
     },
     "failure_scenarios": {
-      "total_tool_calls": 132,
+      "total_tool_calls": 109,
       "total_tokens": 0,
-      "count": 11,
-      "avg_tool_calls": 12.0,
+      "count": 9,
+      "avg_tool_calls": 12.11111111111111,
       "avg_tokens": 0.0
     }
   },
@@ -578,13 +573,13 @@
     "total_valid_scenarios": 20,
     "user_issue_ratio": 0.0,
     "filtered_valid_scenarios": 20,
-    "filtered_tool_based_success_count": 9,
-    "filtered_tool_based_success_rate": 0.45,
+    "filtered_tool_based_success_count": 11,
+    "filtered_tool_based_success_rate": 0.55,
     "filtered_result_based_success_count": 11,
     "filtered_result_based_success_rate": 0.55,
-    "filtered_joint_success_count": 9,
-    "filtered_joint_success_rate": 0.45,
-    "filtered_micro_accuracy": 0.7283950617283951,
-    "filtered_avg_task_accuracy": 0.7520833333333334
+    "filtered_joint_success_count": 11,
+    "filtered_joint_success_rate": 0.55,
+    "filtered_micro_accuracy": 0.8504672897196262,
+    "filtered_avg_task_accuracy": 0.8635714285714284
   }
 }

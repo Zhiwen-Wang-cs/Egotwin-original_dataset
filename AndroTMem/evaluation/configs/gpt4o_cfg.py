@@ -14,7 +14,7 @@ CONFIG = {
     ],
     "keys_rpm":   30000,           # 每个 key 的每分钟请求数上限
                                 # Per-key requests-per-minute limit.
-    "model_name": "gpt-5.6-sol",
+    "model_name": "Qwen/Qwen3.5-122B-A10B",
 
     # ── I/O ──────────────────────────────────────────────────────────────────
     "input_file":       r"PATH/TO/EVALUATION_DATA.jsonl",
@@ -25,7 +25,7 @@ CONFIG = {
                         # Directory containing screenshot images referenced by image_name.
     # {version} / {model_name} 会在运行时由 BaseEvaluator.__init__ 自动替换
     # {version} / {model_name} are replaced by BaseEvaluator.__init__ at runtime.
-    "output_filename":  "{model_name}_{version}.jsonl",
+    "output_filename":  "qwen3.5-122b-a10b_{version}.jsonl",
 
     # ── 运行参数 ──────────────────────────────────────────────────────────────
     # ── Runtime parameters ───────────────────────────────────────────────────

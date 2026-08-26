@@ -1,37 +1,42 @@
-# AndroTMem 通用使用教程
+# AndroTMem 使用说明
 
 当前目录提供可用的 `gpt4o` 后端，通过 OpenAI 兼容接口调用模型。CLI 中保留了 `qwen` 选项，但当前版本未包含对应的 `qwen.py` 和 `qwen_cfg.py`，因此本教程只介绍 `gpt4o` 后端。
 
-以下命令默认在 `Egotwin_original_dataset_Code/AndroTMem/` 目录中执行。
+除准备数据外，以下命令均在 `<code_project_path>/AndroTMem/` 中执行。
+`<dataset_project_path>` 和 `<code_project_path>` 分别表示两个项目的本地根目录。
+
+## 准备数据
+
+将 Dataset 项目中的正式数据复制到 Code 项目。将命令中的两个 `/path/to/...`
+替换为实际项目根路径。
+
+```bash
+mkdir -p /path/to/code-project/AndroTMem/data
+cp -a /path/to/dataset-project/AndroTMem/data/. \
+  /path/to/code-project/AndroTMem/data/
+```
+
+Dataset 提供10591张图片，Code 项目的 `data/images/` 另包含5张平台下线的补充图片。
+复制后本地共有10596张图片。
 
 ## 安装依赖
 
 ```bash
-python -m pip install -r evaluation/requirements.txt
+python3 -m pip install -r evaluation/requirements.txt
 ```
 
 ## API 配置
 
 `evaluation/configs/gpt4o_cfg.py` 从环境变量读取 `XJY_API_URL` 和 `XJY_API_KEY`。请手动设置这两个变量，或激活已包含它们的环境。
 
-## 截图配置
-
-GitHub 代码仓库不包含截图。如果 ModelScope 数据集与代码仓库位于同一根目录，可在新鲜克隆的代码仓库中创建软链接：
-
-```bash
-ln -s ../../../Egotwin_original_dataset/AndroTMem/data/AndroTMem-Bench/images data/images
-```
-
-ModelScope 当前提供 10,591 张截图；另有 5 张因平台内容策略下线。
-
 ## 运行 291 个测试任务
 
 ```bash
-python evaluation/run_eval.py \
+python3 evaluation/run_eval.py \
   --backend gpt4o \
   --version v1 \
   --workers 10 \
-  --input data/selected_291.jsonl \
+  --input data/test_anno.jsonl \
   --output outputs/gpt_5_6_sol_raw_selected
 ```
 
@@ -40,7 +45,7 @@ python evaluation/run_eval.py \
 ## 运行训练集和测试集并集
 
 ```bash
-python evaluation/run_eval.py \
+python3 evaluation/run_eval.py \
   --backend gpt4o \
   --version v1 \
   --workers 10 \
@@ -58,12 +63,12 @@ python evaluation/run_eval.py \
 
 输入数据通过 `image_name` 引用 `data/images/` 中的截图。如需改用其他图片目录，请修改 `evaluation/configs/gpt4o_cfg.py` 中的 `image_base_path`。
 
-## 评测已有结果
+## 运行评测
 
 ```bash
-python evaluation/evaluate_predictions.py \
+python3 evaluation/evaluate_predictions.py \
   --pred results/gpt-5.6-sol_v1.jsonl \
-  --gt data/selected_291.jsonl
+  --gt data/test_anno.jsonl
 ```
 
 已验证的 291-task 结果为 AMS `0.4640`、TCR `21.99%`（64/291）。

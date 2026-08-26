@@ -1,6 +1,14 @@
 # Local media datasets
-/AndroTMem/data/images/
+/AndroTMem/data/*.jsonl
+/AndroTMem/data/images/*
+!/AndroTMem/data/images/2644fb0a-e820-4237-a05d-b9bba948f063.png
+!/AndroTMem/data/images/541ca3a4-6dd6-474c-9c8d-17b306733cf5.png
+!/AndroTMem/data/images/55821738-33a2-4831-91b8-2efa828419c0.png
+!/AndroTMem/data/images/7a1a3095-5733-480f-933f-5d93fce54866.png
+!/AndroTMem/data/images/da562348-1104-4ea5-8646-18a6955b708f.png
 /EgoBench/videos/
+/EgoBench/scenarios/final/
+/EgoBench/scenarios/test_GT/
 
 # Generated local files
 **/__pycache__/
@@ -20,3 +28,9 @@
 
 # EgoBench smoke tests and partial task runs
 /EgoBench/results/*/*_task_*.json
+/Ego2Web/data
+/Ego2Web/data/gui_backup.jsonl
+
+# AgentVista datasets and generated results
+/Agentvista/datasets/
+/Agentvista/eval_result/

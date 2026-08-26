@@ -1,0 +1,51 @@
+[
+  {
+    "name": "web_search",
+    "description": "Search the web for information online. Use when you need to find information, facts, or current events. Returns web search results with titles, URLs, and text snippets. You only have limited search times, so please use it wisely.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {"type": "string", "description": "Search query string"},
+        "max_results": {"type": "integer", "description": "Maximum number of results to return (default: 10)", "default": 10}
+      },
+      "required": ["query"]
+    }
+  },
+  {
+    "name": "image_search",
+    "description": "Search for related images using text query or reverse image search. For text-to-image search, specify search_type='text' and provide a query. For reverse image search, specify search_type='reverse' and provide image_url. Reverse search accepts original_image, tool_image_N, observation_N, or a direct HTTP/HTTPS URL. Returns image URLs and descriptions. Search calls are limited, so use them wisely.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "search_type": {"type": "string", "enum": ["text", "reverse"], "default": "text"},
+        "query": {"type": "string", "description": "Search query string (required for text search)"},
+        "image_url": {"type": "string", "description": "Image filename, local reference, or URL (required for reverse search). Use original_image, tool_image_N, observation_N, or a direct image URL"},
+        "max_results": {"type": "integer", "description": "Maximum number of image results to return (default: 10)", "default": 10}
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "visit",
+    "description": "Visit a webpage and extract its main content. Use when you have a specific URL to visit, often after getting a URL from web search or image search. Extracts and returns the main textual content of the webpage.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "url": {"type": "string", "description": "Full URL of the webpage to visit (must start with http:// or https://)"},
+        "goal": {"type": "string", "description": "What information you want to find on this page (helps focus the extraction)"}
+      },
+      "required": ["url", "goal"]
+    }
+  },
+  {
+    "name": "code_interpreter",
+    "description": "Execute Python code in a stateful Jupyter kernel and return results. Use PIL, NumPy, or OpenCV for image processing; perform calculations and structured analysis. Variables persist across calls. Input images are preloaded as original_image and original_image_N, and generated images become tool_image_N. Use plt.show() or return image objects; do not use image.show().",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "code": {"type": "string", "description": "Python code to execute"}
+      },
+      "required": ["code"]
+    }
+  }
+]

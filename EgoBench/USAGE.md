@@ -1,13 +1,29 @@
-# EgoBench 通用使用教程
+# EgoBench 使用说明
 
 当前教程使用 `gpt-5.6-sol` 作为服务智能体，并通过 `image_base64` 模式将视频按每秒一帧转换为图片输入。模拟用户和服务智能体分别调用独立的 OpenAI 兼容接口。
 
-以下命令默认在 `Egotwin_original_dataset_Code/EgoBench/` 目录中执行。
+以下命令默认在 `/path/to/code-project/EgoBench/` 目录中执行。
+`<dataset_project_path>` 和 `<code_project_path>` 分别表示两个项目的本地根目录。
+
+## 准备数据
+
+```bash
+mkdir -p /path/to/code-project/EgoBench/scenarios/final
+mkdir -p /path/to/code-project/EgoBench/scenarios/test_GT
+mkdir -p /path/to/code-project/EgoBench/videos
+
+cp -a /path/to/dataset-project/EgoBench/data/runtime/. \
+  /path/to/code-project/EgoBench/scenarios/final/
+cp /path/to/dataset-project/EgoBench/data/annotations/{kitchen4,order2,restaurant5,retail6,retail10}.json \
+  /path/to/code-project/EgoBench/scenarios/test_GT/
+cp -a /path/to/dataset-project/EgoBench/videos/. \
+  /path/to/code-project/EgoBench/videos/
+```
 
 ## 安装依赖
 
 ```bash
-python -m pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ffmpeg -version
 ```
 
@@ -15,11 +31,11 @@ ffmpeg -version
 
 ## 视频配置
 
-GitHub 代码仓库不包含视频。默认 `VIDEO_MODE=url`，使用代码中已配置的视频 URL。如果 ModelScope 数据集与代码仓库位于同一根目录，可改用本地视频：
+GitHub 代码仓库不包含视频。默认 `VIDEO_MODE=url`，使用代码中已配置的视频 URL。使用复制到 Code 项目的本地视频时：
 
 ```bash
 export VIDEO_MODE=local
-export VIDEO_LOCAL_PATH=../../Egotwin_original_dataset/EgoBench/videos
+export VIDEO_LOCAL_PATH=/path/to/code-project/EgoBench/videos
 ```
 
 ## API 配置
@@ -39,7 +55,7 @@ export VIDEO_LOCAL_PATH=../../Egotwin_original_dataset/EgoBench/videos
 ## 运行单个任务
 
 ```bash
-python run/multi_agent.py \
+python3 run/multi_agent.py \
   --scenario retail \
   --scenario_number 1 \
   --num_tasks 1,1 \
@@ -56,7 +72,7 @@ results/gpt-5.6-sol/retail1_easy_task_1-1.json
 ## 运行完整场景
 
 ```bash
-python run/multi_agent.py \
+python3 run/multi_agent.py \
   --scenario retail \
   --scenario_number 1 \
   --num_tasks 0 \
@@ -84,16 +100,17 @@ results/gpt-5.6-sol/retail1_easy_task_all.json
 
 当前代码没有任务级断点续跑；再次运行相同场景和任务范围会覆盖同名结果。
 
-## 评测已有结果
+## 运行评测
 
 最终评测使用 `retail6`、`retail10`、`kitchen4`、`restaurant5` 和 `order2` 中指定的 96 个任务：
+当前 `gpt-5.6-sol` 复现只使用上述测试场景，未使用训练集。
 
 ```bash
 cd analysis_scripts
-python evaluate_interaction_test.py
+python3 evaluate_interaction_test.py
 cd ..
 ```
 
-评测结果保存在 `eval_result/gpt-5.6-sol/`。已验证结果为 Joint `38.54%`（37/96）、Tool `39.58%`、Result `44.79%`。
+评测结果保存在 `eval_result/gpt-5.6-sol/`。已验证结果为 Joint `33.33%`（32/96）、Tool `33.33%`、Result `44.79%`。
 
 `evaluate_interaction_test.py` 使用 `scenarios/test_GT/`，并读取不带 `_task_*` 后缀的完整结果文件。最终五个场景应使用该脚本评测。
