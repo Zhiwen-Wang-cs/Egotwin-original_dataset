@@ -28,8 +28,6 @@
 
 # EgoBench smoke tests and partial task runs
 /EgoBench/results/*/*_task_*.json
-/Ego2Web/data
-/Ego2Web/data/gui_backup.jsonl
 
 # AgentVista datasets and generated results
 /Agentvista/datasets/

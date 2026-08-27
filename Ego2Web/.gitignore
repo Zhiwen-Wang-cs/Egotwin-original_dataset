@@ -1,1 +1,13 @@
-/data/
+/data/*
+!/data/images/
+/data/images/*
+!/data/images/task_524__trajectory__step_000.png
+!/data/images/task_524__trajectory__step_001.png
+!/data/images/task_524__trajectory__step_002.png
+!/data/images/task_534__trajectory__step_000.png
+!/data/images/task_534__trajectory__step_001.png
+!/data/images/task_534__trajectory__step_002.png
+!/data/images/task_534__trajectory__step_004.png
+!/data/images/task_537__trajectory__step_000.png
+!/data/images/task_537__trajectory__step_001.png
+!/data/images/task_537__trajectory__step_004.png

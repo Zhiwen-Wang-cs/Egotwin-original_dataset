@@ -22,6 +22,26 @@ Ego2Web/
 正式数据位于 `<dataset_project_path>/Ego2Web/data/`，复制到
 `<code_project_path>/Ego2Web/data/` 后运行。本地 `data/` 被 Git 忽略。
 
+## 平台下线图片
+
+Dataset 平台因内容策略未提供以下 10 张图片。为保证受影响任务可复现，Code 仓库
+将它们作为数据例外保存在实际运行位置 `data/images/`：
+
+```text
+task_524__trajectory__step_000.png
+task_524__trajectory__step_001.png
+task_524__trajectory__step_002.png
+task_534__trajectory__step_000.png
+task_534__trajectory__step_001.png
+task_534__trajectory__step_002.png
+task_534__trajectory__step_004.png
+task_537__trajectory__step_000.png
+task_537__trajectory__step_001.png
+task_537__trajectory__step_004.png
+```
+
+其余数据和图片只保留本地副本，不提交到 Code 仓库。
+
 当前 AndroTMem 后端每一步只读取 `steps[].image_name` 对应的 trajectory
 图片；reference 图片未写入 `gui.jsonl`，原始单图流程不会使用它们。
 
